@@ -1,5 +1,5 @@
 //console.log("Hello World!\n==========\n");//just now noticed that JavaScript doesn't seem to require any user directives?
-//feel free to comment out individual exercises to run them separately, or leave them all uncommented to and have them run simultaneously.
+//feel free to comment out individual exercises to run them separately, or leave them all uncommented and have them run simultaneously.
 // Exercise 1 Section
 console.log("EXERCISE 1:\n==========\n");
 console.log('');
@@ -80,11 +80,16 @@ console.log('');
 
 //pure function variant;
 
-function ofAge(age, targetAge)
+function ageCheckerSupreme(age,targetAge)
 {
-    let canDrive = ofAge(age, 16);
-    let canHavePermit = ofAge(age, 15);
-    let canDrink = ofAge(age, 21);
+    return age >= targetAge;//simply means that the age parameter has to return a value that is greater than equal to the targetAge parameter in order to meet the function's conditions.
+}
+
+function ofAge(name, age)//function ofAge(age, targetAge)//no wonder the 'name' parameter was being labeled as deprecated by VS Code here.... it hadn't even bee defined as a parameter of the function initially. I'm guessing that the recursive bug I'd had previously associated with this function was due to having the same parameter type listed twice in the function's definition? Updated; yes.... but because the entire script for the function as to be written in a way where the age checker is designed to serve as its own function inside the context of another function....
+{//can reuse the 'age' parameter in this function because it's only used within the function above; not globally, though it could actually be reused in a global manner as well. Regardless, since these two 'age parameters are mutually exclusive to each other, we can use them time and again, even in the exact same way.
+   let canDrive = ageCheckerSupreme(age,  16); // let canDrive = ofAge(name, 16);// let canDrive = ofAge(age, 16);
+   let canHavePermit = ageCheckerSupreme(age, 15);// let canHavePermit = ofAge(name, 15);// let canHavePermit = ofAge(age, 15);
+   let canDrink = ageCheckerSupreme(age, 21); // let canDrink = ofAge(name, 21);// let canDrink = ofAge(age, 21);
 
     if (canDrink)//strange, an iteration statement that doesn't require a condition? Wait.... do the parameters of this function act as Booleans?
     {
@@ -103,6 +108,14 @@ function ofAge(age, targetAge)
         console.log(`${name}'s too young to drink, drive, or have a permit.`);
     }
 }
+
+console.log('');
+
+ofAge("Rex", 15);
+ofAge("Buck", 11);
+ofAge("Femi", 24);
+ofAge("Rambler", 16);
+//ofAge(20, 16);
 
 console.log('');
 
@@ -133,6 +146,10 @@ function checkQuadrant(x, y)
     else if (x != 0 && y == 0)
     {
         return 'Y Axis';
+    }
+    else
+    {
+        return "Origin";//should return a value of 'origin' if the function returns a null or undefined value when called.
     }
 }
 
@@ -176,12 +193,16 @@ function determineTriangle(a, b, c)
             return 'Type Scalene Triangle.'
         }
     }
+    else
+    {
+        return 'Not a valid Triangle -- reason is because two of the attempted triangle`s lines yield a value that is equal to or less than its third line`s value. To successfully craft a triangle; it doesn`t matter in what order you place its lines or if one or more of them are equal to each other, or if they`re all of different values.... only that it`s longest side yields a value that is less than the sum of its other two sides.'//this code block by itself would be enough to suffice for explanations as to why potential value inputs for this function don't logically generate a triangle.
+    }
 }
 
 console.log(determineTriangle(7,6,4));
 console.log(determineTriangle(7,7,7));
-console.log(determineTriangle(7,3,1));//b and c are not greater than a, regardless of variable order, therefore return undefined.
-console.log(determineTriangle(2,2,4));//a and b are not greater than c, therefore return undefined.
+console.log(determineTriangle(7,3,1));//b and c are not greater than a, regardless of variable order, therefore return undefined -- Not a valid triangle.
+console.log(determineTriangle(2,2,4));//a and b are not greater than c, therefore return undefined -- Not a valid triangle.
 console.log(determineTriangle(7,5,5));//b and c are equal to each other, and are greater than a, therefore return isosceles.
 
 console.log("");
@@ -225,7 +246,7 @@ function dataUsageInfo(planLimit, day, usage)//day represents number of days, us
     console.log('');
     console.log(`${dataUsageStatusMessage}`);
     console.log('');
-    console.log(`Based on this current usage, anticipated data used up for the remainder of this month will be ${planLimit - (usage + projectedUsage)} gigabytes from your plan's limit.`);
+    console.log(`Based on this current usage, anticipated data used up for the remainder of this month will be ${planLimit - (usage + projectedUsage)} gigabytes from your plan's limit -- which means that you're on par with your plan.`);
     console.log('');
 }   
     dataUsageInfo(50, 15, 25);//plan limit is set at 50 gigabytes of data usage, with 15 days passed, and 25 gigabytes left to use up.
