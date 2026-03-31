@@ -141,11 +141,11 @@ function checkQuadrant(x, y)
     }
     else if (x == 0 && y != 0)
     {
-        return 'X Axis';
+        return 'Y Axis';
     }
     else if (x != 0 && y == 0)
     {
-        return 'Y Axis';
+        return 'X Axis';
     }
     else
     {
@@ -165,6 +165,10 @@ function checkQuadrant(x, y)
     console.log(checkQuadrant(0, -1));
     console.log(checkQuadrant(1, 0));
     console.log(checkQuadrant(0, 0));
+    console.log(checkQuadrant(21, 1));
+    console.log(checkQuadrant(-21, 1));
+    console.log(checkQuadrant(-1, -21));
+    console.log(checkQuadrant(1, -21));
 
     console.log('');
 
@@ -222,13 +226,25 @@ function dataUsageInfo(planLimit, day, usage)//day represents number of days, us
 {//actually no.... all three of these variables being passed into this function as parameters are all numerical in value, and can be defined as such through their implementation, so let me try writing out some other variables containing more direct references to planLimt versus usage.
     let periodLength = 30;//month.
     let currentAverage = usage / day;//would it make more sense to explicitly type in variables such as planDataLimit and planDayLimit? Instead of having only planLimit?
-    let projectedAverage = planLimit / periodLength;
+    let currentDataUsed = day * (planLimit/periodLength);//make the units of measurement in gigabytes.
+    let projectedAverage = planLimit / periodLength;//make the units of measurement in gigabytes.
     let remainingData = planLimit - usage;//wait, planLimit is likely being utilized in the numerical format of days, whereas we don't have data as a declared variable.... which would change things here. Updated; negative, read above.
     let remainingDays = periodLength - day;
     let projectedUsage = day * currentAverage;
     let dataUsageStatusMessage;//this doesn't appear to be necessary.
+    console.log("The following is a detailed glance at what your hypothetical data usage is, regarding your smartphone's current month to month plan.");
+    console.log('');
+    console.log(`We like to assume the month's period to be about ${periodLength} days in total, regardless of what month it is.`);
+    console.log('');
+    console.log("It looks like you've already begun using your data plan.");
+    console.log('');
     console.log(`${day} day(s) used, ${remainingDays} day(s) remaining.`);
-    console.log(`Average projected data usage: ${planLimit / periodLength} gigabytes of memory per day.`);
+    console.log('');
+    console.log(`${planLimit} gigabytes per month is youur current plan's data usage limit.`);
+    console.log('');
+    console.log(`Your current data used up so far this month is about ${currentDataUsed} gigabytes in total.`);
+    console.log('');
+    console.log(`Average projected data usage as a result of your current data usage to date: ${planLimit / periodLength} gigabytes of memory per day.`);
 
     if (currentAverage > projectedAverage)//over data limit.
     {
@@ -244,13 +260,17 @@ function dataUsageInfo(planLimit, day, usage)//day represents number of days, us
     }
 
     console.log('');
-    console.log(`${dataUsageStatusMessage}`);
+    console.log(`Based on where you're at, ${dataUsageStatusMessage} for the day.`);
     console.log('');
-    console.log(`Based on this current usage, anticipated data used up for the remainder of this month will be ${planLimit - (usage + projectedUsage)} gigabytes from your plan's limit -- which means that you're on par with your plan.`);
+    console.log(`If you continue to average ${planLimit/periodLength} giabytes of data usage per day for the remainder of this month, then you will have ${planLimit - (usage + projectedUsage)} gigabytes of memory remaining not only at the end of each day, but also at the end of the month!`); //(`Based on this current usage, anticipated data used up for the remainder of this month will be ${planLimit - (usage + projectedUsage)} gigabytes from your plan's limit -- which means that you're on par with your plan.`);
     console.log('');
+    console.log("You may wish to consider upgrading your smartphone data plan.");
+    console.log('');
+    
 }   
+    //console.log("You know what.... we went ahead and gave you a free upgrade.... because.... you're a real cool cat, y'know?");//leaving this line of code here causes it to print before the above block of code has even been executed.... not sure why.
     dataUsageInfo(50, 15, 25);//plan limit is set at 50 gigabytes of data usage, with 15 days passed, and 25 gigabytes left to use up.
-    console.log('');
+    //console.log('');//leaving this line of code here causes it to print before the above block of code has even been executed.... not sure why.
 
 function dataUsageFeedback (planLimit2, day2, usage2)//identical function to the one written above, just more attuned to the assignment's specifications (strings).
 {
@@ -261,7 +281,10 @@ function dataUsageFeedback (planLimit2, day2, usage2)//identical function to the
     let projectedUsage2 = day2 * currentAverage2;
     let remainingData2 = planLimit2 - (day2 * currentAverage2);//let remainingData2 = planLimit2 - usage2;//not a bad initial thought process here.... but I developed a newer more effective variable instead of this one, on the left.
 
+    console.log("You know what.... we went ahead and gave you a free upgrade.... because.... you're a real cool cat, y'know?");
+    console.log('');
     console.log(`${day2} day(s) used, ${remainingDays2} day(s) remaining.`);
+    console.log('');
     console.log(`Average projected data usage: ${planLimit2 / periodLength2} gigabytes of memory per day.`);
 
     if (currentAverage2 > projectedAverage2)
